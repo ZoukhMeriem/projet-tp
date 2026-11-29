@@ -50,3 +50,13 @@ CryptoBox/
 ├── casseur_vigenere.py
 ├── main.py
 └── README.md
+
+Exécution
+Lancer l'application avec la commande :
+
+python main.py
+Tests
+Les trois méthodes ont été testées avec les exemples fournis dans le TP.
+
+Auteur
+Projet réalisé dans le cadre du TP 1 – CryptoBox.

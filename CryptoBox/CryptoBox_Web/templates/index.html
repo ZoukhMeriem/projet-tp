@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b36">
+  <title>CryptoBox — Laboratoire de cryptographie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="background-scene" aria-hidden="true">
+    <div class="bg-orb bg-orb-one"></div>
+    <div class="bg-orb bg-orb-two"></div>
+    <div class="bg-orb bg-orb-three"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-stars"></div>
+    <div class="bg-scanline"></div>
+  </div>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-mark"><span></span><span></span><span></span></span>
+      <span>CRYPTO<span class="brand-green">BOX</span><small>CLASSICAL CRYPTOGRAPHY LAB</small></span>
+    </a>
+    <nav class="nav">
+      <a class="active" href="#home">Accueil</a>
+      <a href="#workspace">Laboratoire</a>
+      <a href="#methods">Algorithmes</a>
+    </nav>
+    <a class="top-cta" href="#workspace">Commencer <span>↗</span></a>
+    <button class="mobile-menu" aria-label="Ouvrir le menu">☰</button>
+  </header>
+
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> LABORATOIRE DE CRYPTOGRAPHIE</div>
+        <h1>Explorez l’art du<br><span>chiffrement.</span></h1>
+        <p class="hero-text">Chiffrez, déchiffrez et analysez vos messages grâce aux algorithmes de cryptographie et outils d’intégrité. Un espace simple pour expérimenter et apprendre.</p>
+        <div class="hero-actions">
+          <a class="btn btn-green" href="#workspace">Ouvrir le laboratoire <span>→</span></a>
+          <a class="text-link" href="#methods">Découvrir les méthodes <span>↓</span></a>
+        </div>
+        <div class="hero-meta"><span><i></i> 6 modules disponibles</span><span><i></i> Traitement en Python</span></div>
+      </div>
+      <div class="hero-art">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="crypto-card">
+          <div class="card-top"><span>ENCRYPTION CORE</span><span class="live"><b></b> ACTIVE</span></div>
+          <div class="lock-icon"><div class="lock-shackle"></div><div class="lock-body">✳</div></div>
+          <div class="cipher-lines"><span>01001000 01000101</span><span>01001100 01001100</span><span>01001111 00100001</span></div>
+          <div class="card-bottom"><span>SECURE TRANSMISSION</span><span>CBX / 01</span></div>
+        </div>
+        <div class="float-tag tag-top"><span>⌘</span> AES-FREE CLASSIC LAB</div>
+        <div class="float-tag tag-bottom"><span class="green-dot"></span> READY TO ENCRYPT</div>
+      </div>
+    </section>
+
+    <section class="stats section-wrap">
+      <div><strong>06</strong><span>Modules disponibles</span></div>
+      <div><strong>18</strong><span>Opérations principales</span></div>
+      <div><strong>01</strong><span>Laboratoire interactif</span></div>
+      <div class="stats-note">APPRENDRE <span>·</span> TESTER <span>·</span> COMPRENDRE</div>
+    </section>
+
+    <section class="workspace section-wrap" id="workspace">
+      <div class="section-heading">
+        <div><div class="eyebrow">ESPACE DE TRAVAIL</div><h2>Votre laboratoire<span>.</span></h2></div>
+        <p>Sélectionnez une méthode, saisissez vos données et lancez le traitement.</p>
+      </div>
+      <div class="lab-layout">
+        <aside class="method-panel orbital-panel">
+          <div class="panel-label">CHOISIR UNE MÉTHODE</div>
+          <div class="method-wheel" aria-label="Navigation circulaire des méthodes">
+            <div class="wheel-track"></div>
+            <div class="wheel-core"><span>✳</span><b>CRYPTO</b><small>LAB</small></div>
+            <button class="method active" data-method-group="caesar" aria-label="Choisir César"><span class="method-icon">C</span><span><b>César</b><small>01</small></span></button>
+            <button class="method" data-method-group="sub" aria-label="Choisir Substitution"><span class="method-icon">S</span><span><b>Substitution</b><small>02</small></span></button>
+            <button class="method" data-method-group="trans" aria-label="Choisir Transposition"><span class="method-icon">T</span><span><b>Transposition</b><small>03</small></span></button>
+            <button class="method" data-method-group="vig" aria-label="Choisir Vigenère"><span class="method-icon">V</span><span><b>Vigenère</b><small>04</small></span></button>
+            <button class="method" data-method-group="rsa" aria-label="Choisir RSA jouet"><span class="method-icon">R</span><span><b>RSA jouet</b><small>05</small></span></button>
+            <button class="method" data-method-group="sha" aria-label="Choisir SHA-256"><span class="method-icon">#</span><span><b>SHA-256</b><small>06</small></span></button>
+          </div>
+          <div class="panel-tip"><span>✦</span><p><b>Navigation interactive</b><br>Cliquez sur une méthode autour du cercle pour ouvrir son espace de travail.</p></div>
+        </aside>
+
+        <div class="tool-panel">
+          <div class="tool-header"><div><div class="tool-kicker">OUTIL SÉLECTIONNÉ</div><h3 id="tool-title">Chiffrement de César</h3></div><span class="secure-label"><b></b> PRÊT</span></div>
+          <div class="operation-tabs" id="operation-tabs">
+            <button class="op-tab active" data-operation="encrypt">Chiffrer</button>
+            <button class="op-tab" data-operation="decrypt">Déchiffrer</button>
+            <button class="op-tab" data-operation="brute">Force brute</button>
+          </div>
+          <form id="crypto-form">
+            <div id="message-block">
+              <label class="field-label" for="message">MESSAGE À TRAITER</label>
+              <textarea id="message" placeholder="Écrivez votre message ici..." required></textarea>
+            </div>
+            <div id="extra-fields"></div>
+            <div class="field-row">
+              <div class="field-block" id="key-block">
+                <label class="field-label" for="key" id="key-label">CLÉ DE DÉCALAGE</label>
+                <input id="key" type="number" value="3" placeholder="Ex. : 3">
+                <small class="field-help" id="key-help">Un nombre entre 0 et 25.</small>
+              </div>
+              <div class="field-block field-info">
+                <label class="field-label">FORMAT</label>
+                <div class="format-chip"><span>✳</span> Alphabet A–Z</div>
+                <small class="field-help">Selon les règles de la méthode.</small>
+              </div>
+            </div>
+            <button class="btn btn-primary submit-btn" type="submit"><span id="submit-label">Lancer le chiffrement</span><span>→</span></button>
+          </form>
+          <div class="result-area" id="result-area" aria-live="polite">
+            <div class="result-empty"><span>⌁</span><div><b>Votre résultat apparaîtra ici</b><small>Le résultat du traitement sera affiché dans cet espace.</small></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="methods-section section-wrap" id="methods">
+      <div class="section-heading">
+        <div><div class="eyebrow">BOÎTE À OUTILS</div><h2>Les méthodes<span>.</span></h2></div>
+        <p>Les algorithmes de chiffrement et les outils de vérification d'intégrité réunis dans une seule plateforme.</p>
+      </div>
+      <div class="method-cards">
+        <article class="method-card"><div class="card-number">01 / SYMÉTRIQUE</div><div class="method-card-icon">C</div><h3>César</h3><p>Chaque lettre est déplacée dans l’alphabet selon un décalage numérique.</p><span>+ Force brute</span></article>
+        <article class="method-card"><div class="card-number">02 / SUBSTITUTION</div><div class="method-card-icon">S</div><h3>Substitution</h3><p>Chaque lettre est remplacée par une autre selon un alphabet secret.</p><span>+ Clé de 26 lettres</span></article>
+        <article class="method-card"><div class="card-number">03 / TRANSPOSITION</div><div class="method-card-icon">T</div><h3>Transposition</h3><p>Les lettres restent identiques, mais leurs positions sont réorganisées.</p><span>+ Mot-clé</span></article>
+        <article class="method-card"><div class="card-number">04 / POLYALPHABÉTIQUE</div><div class="method-card-icon">V</div><h3>Vigenère</h3><p>Un mot-clé génère plusieurs décalages successifs pour chiffrer le texte.</p><span>+ Casseur automatique</span></article>
+        <article class="method-card"><div class="card-number">05 / ASYMÉTRIQUE</div><div class="method-card-icon">R</div><h3>RSA jouet</h3><p>Génération des clés, chiffrement et déchiffrement lettre par lettre.</p><span>+ Puissance modulaire manuelle</span></article>
+        <article class="method-card"><div class="card-number">06 / INTÉGRITÉ</div><div class="method-card-icon">#</div><h3>SHA-256</h3><p>Calcule l'empreinte d'un texte ou fichier et détecte les modifications.</p><span>+ Comparaison de fichiers</span></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand" href="#"><span class="brand-mark"><span></span><span></span><span></span></span><span>CRYPTO<span class="brand-green">BOX</span><small>CLASSICAL CRYPTOGRAPHY LAB</small></span></a><span>Projet pédagogique · Cryptographie classique</span><span>© 2026 CRYPTOBOX</span></footer>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

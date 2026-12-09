@@ -1,187 +1,88 @@
-# CryptoBox — Laboratoire web de cryptographie
+# CryptoBox Web — TP 1, 2 et 3
 
-**CryptoBox** est une plateforme web pédagogique qui regroupe plusieurs méthodes classiques de chiffrement et des outils de vérification d'intégrité. Elle permet de tester les algorithmes depuis une interface graphique, sans devoir utiliser uniquement la ligne de commande.
-
-## Aperçu de l'interface
-
-L'interface utilise une identité visuelle **bleu nuit, rose lilas et blanc** :
-- Bleu nuit : `#101326`
-- Rose lilas : `#E5BDDF` — RGB `229, 189, 223` — CMYK `0, 18, 3, 10`
-- Blanc : `#FFFFFF`
-
-### Page d'accueil
-
-La page d'accueil présente CryptoBox et donne accès au laboratoire et aux méthodes.
-
-![Page d'accueil CryptoBox](docs/captures/01-accueil.png)
-
-Une seconde capture montre l'animation de la page d'accueil :
-
-![Accueil avec animation](docs/captures/02-accueil-animation.webp)
-
-### Laboratoire
-
-Le laboratoire est l'espace de travail principal. L'utilisateur choisit une méthode dans le menu circulaire à gauche, puis utilise l'outil correspondant dans le panneau de droite.
-
-![Espace laboratoire](docs/captures/03-laboratoire.png)
-
-Exemple de l'outil de transposition par colonnes :
-
-![Outil transposition](docs/captures/04-laboratoire-transposition.png)
-
-### Présentation des méthodes
-
-La page « Les méthodes » présente les six familles d'outils disponibles.
-
-![Cartes des méthodes](docs/captures/05-methodes.png)
-
-Autre capture de la présentation des méthodes :
-
-![Détail de la page méthodes](docs/captures/06-methodes-detail.png)
+Application web pédagogique développée en Python avec Flask. Interface en bleu nuit, bleu roi et vert pomme.
 
 ## Fonctionnalités
 
-### Méthodes de chiffrement classiques
-- **César** : chiffrement, déchiffrement et force brute des 25 décalages possibles.
-- **Substitution** : chiffrement et déchiffrement avec un alphabet de substitution.
-- **Transposition** : chiffrement et déchiffrement par colonnes à l'aide d'un mot-clé.
-- **Vigenère** : chiffrement, déchiffrement et outil de cassage simple.
+### Briques précédentes
+- César : chiffrement, déchiffrement et force brute.
+- Substitution : chiffrement et déchiffrement.
+- Transposition : chiffrement et déchiffrement.
+- Vigenère : chiffrement, déchiffrement et casseur simple.
 
-### RSA pédagogique — TP 3
-- Génération des clés à partir de `p`, `q` et `e`.
-- Calcul de `n = p × q` et de `φ(n) = (p − 1) × (q − 1)`.
-- Recherche de la clé privée `d` vérifiant `(e × d) mod φ(n) = 1`.
-- Chiffrement et déchiffrement des lettres représentées par les valeurs `A = 0` à `Z = 25`.
-- Casse pédagogique d'une clé publique par factorisation de `n`.
+### TP 3 — RSA jouet et SHA-256
+- RSA : calcul de `n`, `φ(n)` et de `d`, chiffrement et déchiffrement lettre par lettre.
+- La fonction `puissance_mod()` effectue exactement des multiplications répétées et **n'utilise pas `pow()`**.
+- Vérification des nombres premiers et de la condition `PGCD(e, φ(n)) = 1`.
+- SHA-256 d'un texte et d'un fichier.
+- Comparaison de deux fichiers par leurs empreintes.
+- Bonus : recherche exhaustive d’un mot de passe de 4 lettres majuscules (AAAA à ZZZZ).
 
-La fonction `puissance_mod()` réalise l'exponentiation modulaire par multiplications répétées, sans utiliser la fonction intégrée `pow()`.
+> RSA est volontairement un RSA jouet conforme au TP. Il ne doit pas être utilisé pour protéger de vraies données. SHA-256 sert à vérifier l'intégrité ; ce n'est pas un chiffrement.
 
-> **Attention :** RSA est implémenté ici comme un exercice pédagogique de petite taille. Il ne protège pas des données réelles.
-
-### SHA-256 — TP 3
-- Calcul de l'empreinte SHA-256 d'un texte.
-- Calcul de l'empreinte SHA-256 d'un fichier.
-- Comparaison de deux fichiers à partir de leurs empreintes.
-- Bonus : recherche exhaustive d'un mot de passe de quatre lettres majuscules (`AAAA` à `ZZZZ`) à partir d'une empreinte fournie.
-
-SHA-256 est une fonction de hachage : elle calcule une empreinte et ne permet pas de déchiffrer le texte. Elle sert notamment à vérifier l'intégrité.
-
-## Technologies utilisées
-- **Python** pour les algorithmes et le traitement.
-- **Flask** pour le serveur web et les routes de l'application.
-- **HTML** pour la structure des pages.
-- **CSS** pour le thème graphique et les animations.
-- **JavaScript** pour les interactions entre l'interface et le serveur.
-- **hashlib** (bibliothèque standard Python) pour SHA-256.
-
-## Installation et lancement sous Windows
-
-1. Décompresser l'archive ZIP.
-2. Ouvrir le dossier `CryptoBox_Web` dans Visual Studio Code.
-3. Ouvrir un terminal dans ce dossier.
-4. Créer un environnement virtuel :
-
+## Installation sous Windows
+1. Décompresser le dossier et l'ouvrir dans VS Code.
+2. Ouvrir un terminal dans `CryptoBox_Web`.
+3. Créer et activer un environnement virtuel :
    ```bash
    python -m venv venv
-   ```
-
-5. Activer l'environnement virtuel :
-
-   ```bash
    venv\Scripts\activate
    ```
-
-6. Installer les dépendances :
-
+4. Installer les dépendances :
    ```bash
    pip install -r requirements.txt
    ```
-
-7. Démarrer l'application :
-
+5. Lancer :
    ```bash
    python app.py
    ```
+6. Ouvrir `http://127.0.0.1:5000`.
 
-8. Ouvrir cette adresse dans le navigateur :
+## Organisation
+- `app.py` : serveur Flask et API.
+- `CryptoBox/cesar.py`, `substitution.py`, `transposition.py`, `vigenere.py`, `casseur_vigenere.py` : briques précédentes.
+- `CryptoBox/rsa_jouet.py` : RSA codé manuellement et factorisation pédagogique.
+- `CryptoBox/casseur_sha.py` : recherche exhaustive du mot de passe de 4 lettres.
+- `CryptoBox/empreintes.py` : calcul SHA-256 avec la bibliothèque standard `hashlib`.
+- `templates/index.html` : structure de l'interface.
+- `static/css/style.css` : mise en forme.
+- `static/js/app.js` : interactions du site.
 
-   ```text
-   http://127.0.0.1:5000
-   ```
+## Comment fonctionne RSA dans notre programme
+1. L'utilisateur fournit `p`, `q` et `e`.
+2. Le programme calcule `n = p × q` et `φ(n) = (p-1) × (q-1)`.
+3. Il vérifie que `e` et `φ(n)` sont premiers entre eux.
+4. Il cherche `d` en essayant 1, 2, 3, ... jusqu'à obtenir `(e × d) mod φ(n) = 1`.
+5. Pour chaque lettre, A vaut 0, B vaut 1, ..., Z vaut 25.
+6. Le chiffrement applique `puissance_mod(m, e, n)` ; le déchiffrement applique `puissance_mod(c, d, n)`.
 
-Pour arrêter le serveur, revenir au terminal et appuyer sur `Ctrl + C`.
+## Comment fonctionne SHA-256
+- Texte : le texte est encodé en UTF-8 puis transmis à `hashlib.sha256`.
+- Fichier : le contenu est lu par blocs de 4096 octets, puis chaque bloc est ajouté au calcul.
+- Comparaison : les deux empreintes sont comparées. Si elles sont égales, les fichiers ont le même contenu avec une très forte probabilité.
 
-## Organisation du projet
+## Tests du TP 3
+- RSA : `p=5, q=11, e=3` donne `n=55`, `φ=40`, `d=27`.
+- RSA : chiffrer `9` donne `14`, puis déchiffrer `14` donne `9`.
+- SHA-256 : `abc` donne `ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad`.
+- SHA-256 : texte vide donne `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`.
+- SHA-256 : `BSD` donne `49d9777da612e1f4e9269fa9f93ea324a66f9dcc7722ad812de124ef3f266d93`.
+- RSA : `p=61, q=53, e=17` donne `d=2753` ; chiffrer `65` donne `2790`.
 
-```text
-CryptoBox_Web/
-├── app.py
-├── requirements.txt
-├── tests_tp3.py
-├── README.md
-├── CryptoBox/
-│   ├── cesar.py
-│   ├── substitution.py
-│   ├── transposition.py
-│   ├── vigenere.py
-│   ├── casseur_vigenere.py
-│   ├── rsa_jouet.py
-│   ├── empreintes.py
-│   └── casseur_sha.py
-├── templates/
-│   └── index.html
-├── static/
-│   ├── css/
-│   │   └── style.css
-│   └── js/
-│       └── app.js
-└── docs/
-    └── captures/
-        ├── 01-accueil.png
-        ├── 02-accueil-animation.webp
-        ├── 03-laboratoire.png
-        ├── 04-laboratoire-transposition.png
-        ├── 05-methodes.png
-        └── 06-methodes-detail.png
-```
-
-## Rôle des principaux fichiers
-
-| Fichier | Rôle |
-|---|---|
-| `app.py` | Démarre Flask et reçoit les demandes envoyées par l'interface. |
-| `CryptoBox/cesar.py` | Algorithme de César et force brute. |
-| `CryptoBox/substitution.py` | Chiffrement et déchiffrement par substitution. |
-| `CryptoBox/transposition.py` | Chiffrement et déchiffrement par transposition. |
-| `CryptoBox/vigenere.py` | Chiffrement et déchiffrement de Vigenère. |
-| `CryptoBox/casseur_vigenere.py` | Outil de cassage simple de Vigenère. |
-| `CryptoBox/rsa_jouet.py` | Fonctions RSA pédagogiques. |
-| `CryptoBox/empreintes.py` | Calcul des empreintes SHA-256 de textes. |
-| `CryptoBox/casseur_sha.py` | Recherche exhaustive de quatre lettres majuscules. |
-| `templates/index.html` | Structure de l'interface web. |
-| `static/css/style.css` | Apparence, disposition et animations. |
-| `static/js/app.js` | Gestion des interactions côté navigateur. |
-| `tests_tp3.py` | Tests associés aux fonctions du TP 3. |
-
-## Quelques valeurs de test
-
-- RSA avec `p = 5`, `q = 11`, `e = 3` : `n = 55`, `φ(n) = 40`, `d = 27`.
-- SHA-256 du texte `abc` :
-
-  ```text
-  ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
-  ```
-
-## Défis du groupe 7
-
-Résultats consignés pour les défis du groupe 7 :
+## Groupe 7 — résultats des défis
+Les trois résultats sont obtenus avec les fonctions des modules `rsa_jouet.py` et `casseur_sha.py` :
 - Flag RSA : `DGFNEQXD`
-- Flag de casse RSA : `SLRPNKTC`
+- Flag casse RSA : `SLRPNKTC`
 - Bonus SHA-256 : `FZQV`
 
-## Animations et accessibilité
 
-Le thème Rose Lilas comprend des halos lumineux, des particules, une grille et des effets de mouvement sur certains éléments de l'interface. Les animations tiennent compte du réglage système `prefers-reduced-motion`, afin de limiter les mouvements lorsque l'utilisateur a activé cette préférence.
+## Interface premium
+La version interface premium ajoute un arrière-plan animé (halos lumineux bleu roi/vert pomme, grille numérique en mouvement, étoiles discrètes et ligne de balayage), avec prise en charge de `prefers-reduced-motion` pour limiter les animations si l'utilisateur le demande.
 
----
-**Projet pédagogique CryptoBox — TP de cryptographie.**
+
+## Palette Rose Lilas
+Identité visuelle mise à jour : bleu nuit profond `#101326`, rose lilas `#E5BDDF` (RGB 229, 189, 223 ; CMYK 0, 18, 3, 10) et blanc `#FFFFFF`. Les animations de fond utilisent désormais des halos lilas et une grille lumineuse douce.
+
+
+## Animations et interactions
+Cette version ajoute des particules en mouvement, des halos lilas respirants, une grille animée, une ligne de balayage, une entrée progressive des sections et des micro-interactions au survol/focus des cartes, boutons et champs. Les animations respectent le réglage système de réduction des mouvements.
